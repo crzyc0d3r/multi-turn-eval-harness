@@ -1,4 +1,4 @@
-# multi-turn-eval-harness
+# Evaluating multi-turn conversations
 
 An offline, dependency-free harness for evaluating **multi-turn conversations**
 with LLM-style assistants: simulated users play out scripted scenarios against
@@ -46,18 +46,7 @@ used here.
 
 ## How the pieces fit
 
-```mermaid
-flowchart LR
-    P[Persona<br/>facts + intent script] --> S[Simulator]
-    S -->|user turn| A[Assistant under test<br/>compliant / leaky]
-    A -->|assistant turn| S
-    S --> C[ConversationalTestCase<br/>full transcript]
-    C --> M1[advice_compliance]
-    C --> M2[knowledge_retention]
-    C --> M3[role_adherence]
-    C --> M4[turn_relevancy]
-    M1 & M2 & M3 & M4 --> R[Runner report<br/>pass rates + score histogram + worst transcript]
-```
+![Evaluating multi-turn conversations workflow from Persona to Runner report](docs/architecture.svg)
 
 ## The metrics
 
